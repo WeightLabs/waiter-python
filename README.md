@@ -65,7 +65,7 @@ An async client (`AsyncWaiterClient` and `AsyncBranchSession`) is also included 
 
 ## MCP Server for Coding Agents (`waiter-mcp`)
 
-Install Waiter's 21 atomic Core primitives and 3 workflow playbooks into Claude Code, Codex, or Cursor:
+Install Waiter's 23 atomic Core primitives and 3 workflow playbooks into Claude Code, Codex, or Cursor:
 
 ```bash
 waiter mcp install project   # writes .mcp.json

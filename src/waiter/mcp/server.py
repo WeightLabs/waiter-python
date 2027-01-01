@@ -1,4 +1,4 @@
-"""Stdio Model Context Protocol (MCP) server exposing Waiter's 21 Core primitives."""
+"""Stdio Model Context Protocol (MCP) server exposing Waiter's 23 Core primitives."""
 
 from __future__ import annotations
 
@@ -37,12 +37,38 @@ def get_client() -> WaiterClient:
     return _CLIENT_SINGLETON
 
 
-# ---- 21 Core MCP Primitives ----
+# ---- 23 Core MCP Primitives ----
 
 
 def waiter_list_models() -> list[dict[str, Any]]:
     """List base models currently available on Waiter."""
     return get_client().list_models()
+
+
+def waiter_add_hf_model(
+    repo_id_or_url: str,
+    display_name: str = "",
+    revision: str = "",
+    hf_token: str = "",
+) -> dict[str, Any]:
+    """Import a private or public Hugging Face SafeTensors CausalLM into your Waiter workspace."""
+    return get_client().add_hf_model(
+        repo_id_or_url,
+        display_name=display_name or None,
+        revision=revision or None,
+        hf_token=hf_token or None,
+    )
+
+
+def waiter_upload_custom_model(
+    local_dir: str,
+    display_name: str = "",
+) -> dict[str, Any]:
+    """Validate and upload a local SafeTensors CausalLM checkpoint directory from your machine into your Waiter workspace."""
+    return get_client().upload_custom_model(
+        local_dir,
+        display_name=display_name or None,
+    )
 
 
 def waiter_list_tensors(model_id: str) -> list[dict[str, Any]]:
@@ -265,6 +291,8 @@ def diff_and_compress(model_id: str, lora_repo_or_branch: str) -> str:
 
 CORE_MCP_TOOLS: tuple[str, ...] = (
     "waiter_list_models",
+    "waiter_add_hf_model",
+    "waiter_upload_custom_model",
     "waiter_list_tensors",
     "waiter_tensor_svd",
     "waiter_layer_gram",
@@ -295,6 +323,8 @@ CORE_MCP_PROMPTS: tuple[str, ...] = (
 
 _CORE_TOOL_FUNCS = {
     "waiter_list_models": waiter_list_models,
+    "waiter_add_hf_model": waiter_add_hf_model,
+    "waiter_upload_custom_model": waiter_upload_custom_model,
     "waiter_list_tensors": waiter_list_tensors,
     "waiter_tensor_svd": waiter_tensor_svd,
     "waiter_layer_gram": waiter_layer_gram,
@@ -325,7 +355,7 @@ _CORE_PROMPT_FUNCS = {
 
 
 def build_mcp_server(profile: str = "core") -> MCPServer:
-    """Create the Waiter Core MCP server (21 atomic primitives and 3 workflow playbooks)."""
+    """Create the Waiter Core MCP server (23 atomic primitives and 3 workflow playbooks)."""
     mode = (profile or "core").strip().lower()
     if mode != "core":
         raise ValueError(f"Unknown Waiter MCP profile '{profile}'. Expected 'core'.")
@@ -355,7 +385,7 @@ def main(argv: list[str] | None = None) -> None:
         "--profile",
         choices=("core",),
         default=(os.environ.get("WAITER_MCP_PROFILE") or "core").strip().lower(),
-        help="Tool profile to expose (default: 'core', 21 atomic primitives).",
+        help="Tool profile to expose (default: 'core', 23 atomic primitives).",
     )
     args = parser.parse_args(argv)
     configure_mcp_profile(args.profile).run()

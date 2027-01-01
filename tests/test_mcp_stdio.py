@@ -1,4 +1,4 @@
-"""Live stdio JSON-RPC tests for `waiter-mcp` verifying all 21 Core primitives and 3 prompts."""
+"""Live stdio JSON-RPC tests for `waiter-mcp` verifying all 23 Core primitives and 3 prompts."""
 
 from __future__ import annotations
 
@@ -16,7 +16,9 @@ def test_mcp_core_registry():
     srv = mcp_server.build_mcp_server("core")
     tools = set(srv._tool_manager._tools.keys())
     prompts = set(srv._prompt_manager._prompts.keys())
-    assert len(tools) == len(mcp_server.CORE_MCP_TOOLS) == 21
+    assert len(tools) == len(mcp_server.CORE_MCP_TOOLS) == 23
+    assert "waiter_add_hf_model" in tools
+    assert "waiter_upload_custom_model" in tools
     assert prompts == {"inspect_and_edit", "causal_localize", "diff_and_compress"}
     with pytest.raises(ValueError, match="Unknown Waiter MCP profile"):
         mcp_server.build_mcp_server("invalid")
@@ -72,7 +74,7 @@ def test_mcp_stdio_jsonrpc_handshake():
             if "id" in data:
                 responses[data["id"]] = data
 
-        assert len(responses[2]["result"]["tools"]) == 21
+        assert len(responses[2]["result"]["tools"]) == 23
         assert len(responses[3]["result"]["prompts"]) == 3
         assert responses[4]["result"]["messages"]
     finally:

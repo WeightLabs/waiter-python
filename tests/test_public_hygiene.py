@@ -24,9 +24,9 @@ BANNED_PUBLIC_TERMS = [
 ]
 
 
-def test_exact_21_core_mcp_tools():
-    assert len(mcp_server.CORE_MCP_TOOLS) == 21
-    assert len(set(mcp_server.CORE_MCP_TOOLS)) == 21
+def test_exact_23_core_mcp_tools():
+    assert len(mcp_server.CORE_MCP_TOOLS) == 23
+    assert len(set(mcp_server.CORE_MCP_TOOLS)) == 23
 
 
 def test_zero_internal_or_competitor_terms():

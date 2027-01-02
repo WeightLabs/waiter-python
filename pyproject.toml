@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "weightlabs-waiter"
 version = "0.1.0"
-description = "Python SDK, CLI, and MCP server for Waiter — shape and understand open-weight model internals without training"
+description = "Python SDK, CLI, and MCP server for Waiter — shape and interpret open-weight model internals without training"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"

@@ -2,7 +2,7 @@
 
 Official lightweight Python client (`weightlabs-waiter`), command-line interface (`waiter`), and stdio Model Context Protocol server (`waiter-mcp`) for [Waiter](https://weightlabs.ai/waiter).
 
-Waiter lets you shape and understand the internals of open-weight language models without training: inspect weight spectra and activations, localize circuits, open zero-copy copy-on-write branches, apply closed-form weight edits, verify KL drift, and export portable `.safetensors` deltas.
+Waiter lets you shape and interpret the internals of open-weight language models without training: inspect weight spectra and activations, localize circuits, open zero-copy copy-on-write branches, apply closed-form weight edits, verify KL drift, and export portable `.safetensors` deltas.
 
 - **Documentation & Tutorials:** [weightlabs.ai/waiter/docs](https://weightlabs.ai/waiter/docs)
 - **Console & API Keys:** [waiter.weightlabs.ai](https://waiter.weightlabs.ai)
